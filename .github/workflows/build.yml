@@ -26,9 +26,8 @@ jobs:
         run: |
           echo "JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64" >> $GITHUB_ENV
           echo "PATH=/usr/lib/jvm/java-17-openjdk-amd64/bin:$PATH" >> $GITHUB_ENV
-          java -version
 
-      - name: Install Android SDK + compatibility symlink
+      - name: Install Android SDK
         run: |
           export ANDROID_HOME=$HOME/android-sdk
           mkdir -p $ANDROID_HOME/cmdline-tools
@@ -36,13 +35,18 @@ jobs:
           wget -q https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip
           unzip -q commandlinetools-linux-11076708_latest.zip
           mv cmdline-tools latest 2>/dev/null || true
+          
           yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses || true
           $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --sdk_root=$ANDROID_HOME \
             "platform-tools" "platforms;android-34" "build-tools;37.0.0"
-          # Buildozer expects tools/bin/sdkmanager -> symlink it
-          mkdir -p $ANDROID_HOME/tools
-          ln -sfn $ANDROID_HOME/cmdline-tools/latest $ANDROID_HOME/tools
+
+          # CRITICAL: create tools/bin directory first, then symlink sdkmanager inside it
+          mkdir -p $ANDROID_HOME/tools/bin
+          ln -sf $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager $ANDROID_HOME/tools/bin/sdkmanager
+          
+          # verify it exists
           ls -la $ANDROID_HOME/tools/bin/sdkmanager
+          
           echo "ANDROID_HOME=$ANDROID_HOME" >> $GITHUB_ENV
           echo "ANDROID_SDK_ROOT=$ANDROID_HOME" >> $GITHUB_ENV
 
