@@ -1,6 +1,6 @@
 [app]
-title = Nova X Promo Checker
-package.name = novapromo
+title = PROMO CHECKER
+package.name = promochecker
 package.domain = org.whitefrosty
 source.dir = .
 source.include_exts = py,png,jpg,json,txt

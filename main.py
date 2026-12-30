@@ -1,4 +1,4 @@
-# main.py — Nova X Promo Checker · White Winter Android
+# main.py — PROMO CHECKER · White Winter Android
 import queue
 import random
 import threading
@@ -178,7 +178,7 @@ class Root(FloatLayout):
             card.add_widget(Image(source=str(logo), size_hint=(None, None),
                                   size=(100, 100), pos_hint={"center_x": 0.5}))
 
-        card.add_widget(Label(text="Nova X Promo Checker", font_size=22, bold=True,
+        card.add_widget(Label(text="PROMO CHECKER", font_size=22, bold=True,
                               color=INK, size_hint_y=None, height=32))
         card.add_widget(Label(text="discord.gift promo codes · winter",
                               font_size=12, color=MUTED,
