@@ -11,15 +11,24 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Build APK with Docker Buildozer
+      - name: Build APK in Docker with patched Buildozer
         run: |
-          chmod +x patch_buildozer.py
           echo y | docker run --rm -i --entrypoint /bin/bash \
             -v "$PWD":/app -w /app \
             kivy/buildozer:latest -c '
               set -e
-              python3 /app/patch_buildozer.py
-              buildozer -v android debug
+              echo "=== Patching container venv buildozer ==="
+              /home/user/.venv/bin/python -c "
+import buildozer, os
+p = os.path.join(os.path.dirname(buildozer.__file__), \"targets\", \"android.py\")
+print(\"Buildozer file:\", p)
+s = open(p).read()
+s = s.replace(\"38.0.0rc2\", \"37.0.0\").replace(\"build-tools;38.0.0\", \"build-tools;37.0.0\")
+open(p, \"w\").write(s)
+print(\"Patched successfully\")
+"
+              echo "=== Starting buildozer ==="
+              /home/user/.venv/bin/buildozer -v android debug
             '
 
       - name: Upload APK
