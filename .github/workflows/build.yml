@@ -13,7 +13,7 @@ jobs:
 
       - name: Build with official Kivy Buildozer image
         run: |
-          docker run --rm -v "$PWD":/app -w /app \
+          echo y | docker run --rm -i -v "$PWD":/app -w /app \
             -e ANDROID_HOME=/root/.buildozer/android/platform/android-sdk \
             kivy/buildozer:latest \
             buildozer -v android debug
