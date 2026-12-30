@@ -6,7 +6,7 @@ source.dir = .
 source.include_exts = py,png,jpg,json,txt
 version = 1.0.0
 
-requirements = python3,kivy==2.2.1,requests,urllib3,idna,certifi,cython==0.29.36
+requirements = python3,kivy==2.2.1,requests,urllib3,idna,certifi
 
 orientation = portrait
 fullscreen = 0
