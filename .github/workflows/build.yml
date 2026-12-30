@@ -28,7 +28,7 @@ jobs:
           echo "PATH=/usr/lib/jvm/java-17-openjdk-amd64/bin:$PATH" >> $GITHUB_ENV
           java -version
 
-      - name: Install Android SDK
+      - name: Install Android SDK + compatibility symlink
         run: |
           export ANDROID_HOME=$HOME/android-sdk
           mkdir -p $ANDROID_HOME/cmdline-tools
@@ -39,6 +39,10 @@ jobs:
           yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses || true
           $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --sdk_root=$ANDROID_HOME \
             "platform-tools" "platforms;android-34" "build-tools;37.0.0"
+          # Buildozer expects tools/bin/sdkmanager -> symlink it
+          mkdir -p $ANDROID_HOME/tools
+          ln -sfn $ANDROID_HOME/cmdline-tools/latest $ANDROID_HOME/tools
+          ls -la $ANDROID_HOME/tools/bin/sdkmanager
           echo "ANDROID_HOME=$ANDROID_HOME" >> $GITHUB_ENV
           echo "ANDROID_SDK_ROOT=$ANDROID_HOME" >> $GITHUB_ENV
 
