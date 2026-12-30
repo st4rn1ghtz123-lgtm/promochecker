@@ -14,9 +14,8 @@ jobs:
       - name: Build with official Kivy Buildozer image
         run: |
           echo y | docker run --rm -i -v "$PWD":/app -w /app \
-            -e ANDROID_HOME=/root/.buildozer/android/platform/android-sdk \
             kivy/buildozer:latest \
-            buildozer -v android debug
+            android debug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
