@@ -11,18 +11,20 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Patch Buildozer build-tools + build
+      - name: Build APK in Kivy Buildozer container
         run: |
-          echo y | docker run --rm -i --entrypoint bash \
+          echo y | docker run --rm -i --entrypoint /bin/bash \
             -v "$PWD":/app -w /app \
             kivy/buildozer:latest -c '
-              python3 - << "PY"
+              set -e
+              # Fix the 38.0.0rc2 sdkmanager bug inside the container
+              python3 -c "
 import buildozer, os
-p = os.path.join(os.path.dirname(buildozer.__file__), "targets", "android.py")
-s = open(p).read().replace("38.0.0rc2", "37.0.0")
-open(p, "w").write(s)
-print("patched buildozer android.py -> 37.0.0")
-PY
+p = os.path.join(os.path.dirname(buildozer.__file__), \"targets\", \"android.py\")
+s = open(p).read().replace(\"38.0.0rc2\", \"37.0.0\")
+open(p, \"w\").write(s)
+print(\"PATCHED buildozer build-tools to 37.0.0\")
+"
               buildozer -v android debug
             '
 
