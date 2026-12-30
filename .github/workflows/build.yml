@@ -11,11 +11,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Build with official Kivy Buildozer image
+      - name: Patch Buildozer build-tools rc name + build
         run: |
           echo y | docker run --rm -i -v "$PWD":/app -w /app \
             kivy/buildozer:latest \
-            android debug
+            bash -c 'python3 -c "import buildozer,os;p=os.path.join(os.path.dirname(buildozer.__file__),\"targets\",\"android.py\");s=open(p).read().replace(\"38.0.0rc2\",\"38.0.0-rc2\");open(p,\"w\").write(s)" && buildozer -v android debug'
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
