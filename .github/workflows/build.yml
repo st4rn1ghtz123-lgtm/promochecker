@@ -27,11 +27,17 @@ jobs:
           pip install --upgrade pip
           pip install buildozer cython==0.29.36 virtualenv
 
+      - name: Pin stable build-tools
+        run: |
+          SDK="$HOME/.buildozer/android/platform/android-sdk"
+          mkdir -p "$SDK/cmdline-tools"
+          yes | "$SDK/tools/bin/sdkmanager" --sdk_root="$SDK" "build-tools;37.0.0" || true
+
       - name: Build APK
         run: buildozer -v android debug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: novapromo-apk
+          name: promochecker-apk
           path: bin/*.apk
