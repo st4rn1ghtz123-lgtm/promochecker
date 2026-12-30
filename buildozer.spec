@@ -6,7 +6,7 @@ source.dir = .
 source.include_exts = py,png,jpg,json,txt
 version = 1.0.0
 
-requirements = python3,kivy,requests,urllib3,chardet,idna,certifi
+requirements = python3==3.10.12,kivy==2.3.0,requests,urllib3,chardet,idna,certifi
 
 orientation = portrait
 fullscreen = 0
@@ -17,6 +17,6 @@ android.permission.WAKE_LOCK = True
 android.api = 34
 android.minapi = 24
 android.ndk = 25b
-android.archs = arm64-v8a, armeabi-v7a
+android.archs = arm64-v8a
 android.accept_sdk_license = True
 android.sdk_path = /home/runner/android-sdk
